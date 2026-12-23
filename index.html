@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devin Spot | Fashion Store Surat</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #c9a45c;
+            --gold-light: #e4c47e;
+            --dark: #0b0b0b;
+            --dark-card: #151515;
+            --text: #f5f5f5;
+            --muted: #aaaaaa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: var(--dark);
+            color: var(--text);
+            font-family: Arial, sans-serif;
+            color-scheme: dark;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* =========================
+           WELCOME SCREEN
+        ========================= */
+
+        #welcomePage {
+            min-height: 100vh;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background:
+                linear-gradient(rgba(0,0,0,.72), rgba(0,0,0,.85)),
+                url("https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=2000&q=85")
+                center/cover no-repeat;
+            transition: opacity .7s ease, visibility .7s ease;
+        }
+
+        #welcomePage.hide {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .welcome-content {
+            padding: 25px;
+            animation: welcomeAnimation 1.2s ease;
+        }
+
+        .welcome-logo {
+            font-size: clamp(42px, 8vw, 75px);
+            font-weight: 800;
+            letter-spacing: 5px;
+            color: var(--gold);
+        }
+
+        .welcome-subtitle {
+            color: white;
+            letter-spacing: 5px;
+            font-size: 13px;
+            margin-top: 15px;
+        }
+
+        .welcome-description {
+            color: #ddd;
+            margin: 25px auto;
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .enter-btn {
+            background: var(--gold);
+            color: #111;
+            padding: 14px 38px;
+            border: 1px solid var(--gold);
+            border-radius: 3px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            transition: .3s;
+        }
+
+        .enter-btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        @keyframes welcomeAnimation {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================
+           MAIN WEBSITE
+        ========================= */
+
+        #mainPage {
+            display: none;
+            animation: pageAnimation 1s ease;
+        }
+
+        @keyframes pageAnimation {
+            from {
+                opacity: 0;
+                transform: translateY(15px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .navbar {
+            background: rgba(10, 10, 10, .96);
+            border-bottom: 1px solid rgba(201,164,92,.25);
+            padding: 17px 0;
+        }
+
+        .navbar-brand {
+            color: var(--gold) !important;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 2px;
+        }
+
+        .nav-link {
+            color: #eee !important;
+            margin-left: 15px;
+            font-size: 14px;
+            transition: .3s;
+        }
+
+        .nav-link:hover {
+            color: var(--gold) !important;
+        }
+
+        .navbar-toggler {
+            border: 1px solid var(--gold);
+        }
+
+        .navbar-toggler-icon {
+            filter: invert(1);
+        }
+
+        .section-padding {
+            padding: 85px 0;
+        }
+
+        .section-title {
+            color: var(--gold);
+            font-weight: bold;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+            margin-bottom: 40px;
+        }
+
+        /* HERO */
+
+        .hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            background:
+                linear-gradient(90deg, rgba(0,0,0,.92), rgba(0,0,0,.35)),
+                url("https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2000&q=85")
+                center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 650px;
+            padding: 80px 15px;
+        }
+
+        .hero-tag {
+            color: var(--gold);
+            letter-spacing: 4px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: clamp(40px, 7vw, 75px);
+            font-weight: 800;
+            line-height: 1.1;
+            margin: 20px 0;
+        }
+
+        .hero h1 span {
+            color: var(--gold);
+        }
+
+        .hero p {
+            color: #ddd;
+            line-height: 1.8;
+            max-width: 550px;
+        }
+
+        .gold-btn {
+            display: inline-block;
+            background: var(--gold);
+            color: #111;
+            padding: 13px 28px;
+            font-weight: bold;
+            border: 1px solid var(--gold);
+            transition: .3s;
+            margin-top: 20px;
+        }
+
+        .gold-btn:hover {
+            background: transparent;
+            color: var(--gold);
+        }
+
+        .outline-btn {
+            display: inline-block;
+            color: var(--gold);
+            border: 1px solid var(--gold);
+            padding: 13px 28px;
+            margin: 20px 0 0 10px;
+            transition: .3s;
+        }
+
+        .outline-btn:hover {
+            background: var(--gold);
+            color: #111;
+        }
+
+        /* ABOUT */
+
+        .about-section {
+            background: #101010;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 430px;
+            object-fit: cover;
+            border: 1px solid rgba(201,164,92,.3);
+        }
+
+        .about-text {
+            color: var(--muted);
+            line-height: 1.9;
+        }
+
+        .feature {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .feature i {
+            color: var(--gold);
+            font-size: 22px;
+        }
+
+        /* COLLECTIONS */
+
+        .collection-section {
+            background: var(--dark);
+        }
+
+        .collection-card {
+            background: var(--dark-card);
+            border: 1px solid #292929;
+            overflow: hidden;
+            transition: .4s;
+            height: 100%;
+        }
+
+        .collection-card:hover {
+            transform: translateY(-8px);
+            border-color: var(--gold);
+        }
+
+        .collection-card img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            transition: .5s;
+        }
+
+        .collection-card:hover img {
+            transform: scale(1.04);
+        }
+
+        .collection-content {
+            padding: 25px;
+        }
+
+        .collection-content h3 {
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        .collection-content p {
+            color: var(--muted);
+            line-height: 1.7;
+        }
+
+        /* OFFERS */
+
+        .offers-section {
+            background:
+                linear-gradient(rgba(0,0,0,.85), rgba(0,0,0,.9)),
+                url("https://images.unsplash.com/photo-1441984904996-e0b6ba687e04?auto=format&fit=crop&w=1800&q=85")
+                center/cover fixed;
+            text-align: center;
+        }
+
+        .offer-box {
+            border: 1px solid var(--gold);
+            padding: 50px 25px;
+            max-width: 750px;
+            margin: auto;
+            background: rgba(0,0,0,.5);
+        }
+
+        .offer-box h2 {
+            color: var(--gold);
+            font-size: clamp(30px, 5vw, 45px);
+            font-weight: bold;
+        }
+
+        .offer-box p {
+            color: #ddd;
+            margin-top: 20px;
+            line-height: 1.8;
+        }
+
+        /* CONTACT */
+
+        .contact-section {
+            background: #101010;
+        }
+
+        .contact-card {
+            background: var(--dark-card);
+            border: 1px solid #292929;
+            padding: 30px 20px;
+            height: 100%;
+            transition: .3s;
+        }
+
+        .contact-card:hover {
+            border-color: var(--gold);
+            transform: translateY(-5px);
+        }
+
+        .contact-card i {
+            color: var(--gold);
+            font-size: 30px;
+            margin-bottom: 18px;
+        }
+
+        .contact-card h5 {
+            color: var(--gold);
+            margin-bottom: 12px;
+        }
+
+        .contact-card p,
+        .contact-card a {
+            color: var(--muted);
+            line-height: 1.8;
+            overflow-wrap: anywhere;
+        }
+
+        .contact-card a:hover {
+            color: var(--gold);
+        }
+
+        .map-container {
+            margin-top: 45px;
+            border: 1px solid rgba(201,164,92,.4);
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 350px;
+            border: 0;
+            display: block;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: #050505;
+            padding: 30px 0;
+            text-align: center;
+            border-top: 1px solid #252525;
+        }
+
+        footer h4 {
+            color: var(--gold);
+            letter-spacing: 2px;
+            font-weight: bold;
+        }
+
+        footer p {
+            color: #888;
+            margin: 8px 0 0;
+        }
+
+        .social-links a {
+            color: var(--gold);
+            font-size: 22px;
+            margin: 0 8px;
+        }
+
+        /* WHATSAPP */
+
+        .whatsapp-btn {
+            position: fixed;
+            right: 22px;
+            bottom: 22px;
+            z-index: 1000;
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            background: #25d366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.4);
+            transition: .3s;
+        }
+
+        .whatsapp-btn:hover {
+            transform: scale(1.1);
+            color: white;
+        }
+
+        section {
+            scroll-margin-top: 80px;
+        }
+
+        @media(max-width: 768px) {
+            .hero {
+                min-height: 75vh;
+                background-position: 60% center;
+            }
+
+            .about-image {
+                height: 300px;
+                margin-bottom: 25px;
+            }
+
+            .collection-card img {
+                height: 300px;
+            }
+
+            .section-padding {
+                padding: 65px 0;
+            }
+
+            .outline-btn {
+                margin-left: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- =========================
+         WELCOME PAGE
+    ========================== -->
+
+    <div id="welcomePage">
+        <div class="welcome-content">
+
+            <div class="welcome-logo">DEVIN SPOT</div>
+
+            <div class="welcome-subtitle">
+                FASHION • STYLE • CONFIDENCE
+            </div>
+
+            <p class="welcome-description">
+                Welcome to Devin Spot. Discover stylish fashion
+                collections for men and women at our store in Surat.
+            </p>
+
+            <button class="enter-btn" onclick="enterWebsite()">
+                ENTER SHOP <i class="bi bi-arrow-right"></i>
+            </button>
+
+        </div>
+    </div>
+
+    <!-- =========================
+         MAIN WEBSITE
+    ========================== -->
+
+    <div id="mainPage">
+
+        <!-- NAVBAR -->
+
+        <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+            <div class="container">
+
+                <a class="navbar-brand" href="#home">
+                    DEVIN SPOT
+                </a>
+
+                <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarMenu"
+                    aria-controls="navbarMenu"
+                    aria-expanded="false"
+                    aria-label="Toggle navigation">
+
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+
+                <div class="collapse navbar-collapse" id="navbarMenu">
+
+                    <ul class="navbar-nav ms-auto">
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#home">Home</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#about">About</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#collections">Collections</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#offers">Offers</a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link" href="#contact">Contact</a>
+                        </li>
+
+                    </ul>
+
+                </div>
+            </div>
+        </nav>
+
+        <!-- HERO SECTION -->
+
+        <section class="hero" id="home">
+
+            <div class="container">
+
+                <div class="hero-content">
+
+                    <div class="hero-tag">
+                        WELCOME TO DEVIN SPOT
+                    </div>
+
+                    <h1>
+                        YOUR STYLE.<br>
+                        YOUR <span>IDENTITY.</span>
+                    </h1>
+
+                    <p>
+                        Discover fashionable clothing for men and women.
+                        Find your style, express your personality and
+                        make every look special with Devin Spot.
+                    </p>
+
+                    <a href="#collections" class="gold-btn">
+                        EXPLORE COLLECTIONS
+                    </a>
+
+                    <a href="#contact" class="outline-btn">
+                        VISIT OUR STORE
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- ABOUT SECTION -->
+
+        <section class="about-section section-padding" id="about">
+
+            <div class="container">
+
+                <div class="row align-items-center g-4">
+
+                    <div class="col-lg-6">
+
+                        <img
+                            src="https://images.unsplash.com/photo-1445205170230-053b83016050?auto=format&fit=crop&w=1000&q=85"
+                            class="about-image"
+                            alt="Fashion clothing store">
+
+                    </div>
+
+                    <div class="col-lg-6">
+
+                        <h6 class="section-title">ABOUT OUR STORE</h6>
+
+                        <h2 class="fw-bold mb-4">
+                            Welcome to <span style="color:#c9a45c">Devin Spot</span>
+                        </h2>
+
+                        <p class="about-text">
+                            Devin Spot is a fashion clothing store located
+                            at Shyam Plaza, Surat–Bardoli Road, Surat.
+                            We bring together fashionable clothing choices
+                            for men and women.
+                        </p>
+
+                        <p class="about-text">
+                            Our aim is to help customers discover their
+                            personal style with a comfortable shopping
+                            experience and a variety of clothing options.
+                        </p>
+
+                        <div class="feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Fashion collections for men</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Fashion collections for women</span>
+                        </div>
+
+                        <div class="feature">
+                            <i class="bi bi-check-circle-fill"></i>
+                            <span>Friendly in-store shopping experience</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- COLLECTIONS SECTION -->
+
+        <section class="collection-section section-padding" id="collections">
+
+            <div class="container">
+
+                <div class="text-center">
+
+                    <h6 class="section-title">OUR COLLECTIONS</h6>
+
+                    <h2 class="fw-bold">Explore Our Fashion</h2>
+
+                    <p class="section-subtitle">
+                        Find your look. Express your style.
+                    </p>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- MEN -->
+
+                    <div class="col-md-6">
+
+                        <div class="collection-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1516257984-b1b4d707412e?auto=format&fit=crop&w=1000&q=85"
+                                alt="Men fashion collection">
+
+                            <div class="collection-content">
+
+                                <h3>Men's Collection</h3>
+
+                                <p>
+                                    Explore stylish clothing options for men.
+                                    Discover everyday looks and fashionable
+                                    outfits for different occasions.
+                                </p>
+
+                                <a href="#contact" class="gold-btn">
+                                    VISIT STORE
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- WOMEN -->
+
+                    <div class="col-md-6">
+
+                        <div class="collection-card">
+
+                            <img
+                                src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85"
+                                alt="Women fashion collection">
+
+                            <div class="collection-content">
+
+                                <h3>Women's Collection</h3>
+
+                                <p>
+                                    Explore beautiful fashion choices for
+                                    women. Find outfits that match your
+                                    personality and style.
+                                </p>
+
+                                <a href="#contact" class="gold-btn">
+                                    VISIT STORE
+                                </a>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- OFFERS SECTION -->
+
+        <section class="offers-section section-padding" id="offers">
+
+            <div class="container">
+
+                <div class="offer-box">
+
+                    <h6 class="section-title">SPECIAL COLLECTIONS</h6>
+
+                    <h2>STYLE STARTS HERE</h2>
+
+                    <p>
+                        Explore our latest fashion collections at Devin Spot.
+                        Visit our store to discover current offers and
+                        available clothing styles.
+                    </p>
+
+                    <a href="#contact" class="gold-btn">
+                        VISIT OUR STORE
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- CONTACT SECTION -->
+
+        <section class="contact-section section-padding" id="contact">
+
+            <div class="container">
+
+                <div class="text-center">
+
+                    <h6 class="section-title">GET IN TOUCH</h6>
+
+                    <h2 class="fw-bold">Visit Devin Spot</h2>
+
+                    <p class="section-subtitle">
+                        We look forward to welcoming you.
+                    </p>
+
+                </div>
+
+                <div class="row g-4">
+
+                    <!-- ADDRESS -->
+
+                    <div class="col-md-4">
+
+                        <div class="contact-card text-center">
+
+                            <i class="bi bi-geo-alt-fill"></i>
+
+                            <h5>Our Location</h5>
+
+                            <p>
+                                Shyam Plaza,<br>
+                                Surat–Bardoli Road,<br>
+                                Surat, Gujarat, India
+                            </p>
+
+                            <a
+                                href="https://www.google.com/maps/search/?api=1&query=Shyam+Plaza+Surat+Bardoli+Road+Surat"
+                                target="_blank"
+                                rel="noopener noreferrer">
+                                Get Directions
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PHONE -->
+
+                    <div class="col-md-4">
+
+                        <div class="contact-card text-center">
+
+                            <i class="bi bi-telephone-fill"></i>
+
+                            <h5>Call Us</h5>
+
+                            <p>
+                                Contact us for shop-related enquiries.
+                            </p>
+
+                            <a href="tel:7990689851">
+                                7990689851
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- TIMING -->
+
+                    <div class="col-md-4">
+
+                        <div class="contact-card text-center">
+
+                            <i class="bi bi-clock-fill"></i>
+
+                            <h5>Opening Hours</h5>
+
+                            <p>
+                                Monday to Sunday<br>
+                                9:00 AM – 9:00 PM
+                            </p>
+
+                            <span style="color:#c9a45c">
+                                Open Every Day
+                            </span>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- GOOGLE MAP -->
+
+                <div class="map-container">
+
+                    <iframe
+                        src="https://maps.google.com/maps?q=Shyam%20Plaza%20Surat%20Bardoli%20Road%20Surat&t=&z=14&ie=UTF8&iwloc=&output=embed"
+                        loading="lazy"
+                        referrerpolicy="no-referrer-when-downgrade"
+                        title="Devin Spot location map">
+                    </iframe>
+
+                </div>
+
+                <p class="text-center mt-3" style="color:#888;font-size:13px">
+                    Map shows a search for the nearby area. Verify the
+                    exact shop pin before publishing.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- FOOTER -->
+
+        <footer>
+
+            <div class="container">
+
+                <h4>DEVIN SPOT</h4>
+
+                <p>
+                    Fashion • Style • Confidence
+                </p>
+
+                <div class="social-links mt-3">
+
+                    <a href="https://www.instagram.com/"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+
+                    <a href="https://wa.me/917990689851"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="WhatsApp">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+
+                </div>
+
+                <p class="mt-4">
+                    © <span id="year"></span> Devin Spot.
+                    All Rights Reserved.
+                </p>
+
+            </div>
+
+        </footer>
+
+        <!-- WHATSAPP BUTTON -->
+
+        <a
+            href="https://wa.me/917990689851"
+            class="whatsapp-btn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Chat with Devin Spot on WhatsApp">
+
+            <i class="bi bi-whatsapp"></i>
+
+        </a>
+
+    </div>
+
+    <!-- BOOTSTRAP JAVASCRIPT -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+
+        // ENTER SHOP BUTTON
+
+        function enterWebsite() {
+
+            const welcomePage = document.getElementById("welcomePage");
+            const mainPage = document.getElementById("mainPage");
+
+            welcomePage.classList.add("hide");
+
+            setTimeout(function () {
+
+                welcomePage.style.display = "none";
+                mainPage.style.display = "block";
+
+                window.scrollTo({
+                    top: 0,
+                    behavior: "instant"
+                });
+
+            }, 700);
+
+        }
+
+        // AUTOMATIC COPYRIGHT YEAR
+
+        document.getElementById("year").textContent =
+            new Date().getFullYear();
+
+        // CLOSE MOBILE NAVBAR AFTER CLICKING A LINK
+
+        document.querySelectorAll(".navbar .nav-link").forEach(function(link) {
+
+            link.addEventListener("click", function() {
+
+                const navbarMenu = document.getElementById("navbarMenu");
+
+                if (navbarMenu.classList.contains("show")) {
+
+                    bootstrap.Collapse.getOrCreateInstance(navbarMenu).hide();
+
+                }
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
